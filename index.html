@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thank You, Team Leader!</title>
+<style>
+:root{--bg:#fff0f6;--fg:#4a2540;--muted:#8a6580;--card:#ffffff;--line:#ffd3e6;--a:#ff6fa8;--b:#ffa94d;--c:#a78bfa;--fur:#ffd9a8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241320;--fg:#ffe8f3;--muted:#cfa6c0;--card:#33192d;--line:#5a2c4c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#241320;--fg:#ffe8f3;--muted:#cfa6c0;--card:#33192d;--line:#5a2c4c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Fredoka","Nunito",ui-rounded,"Comic Sans MS",system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bg span{position:absolute;bottom:-60px;opacity:.55;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg)}}
+.hero{text-align:center;padding:36px 0 30px}
+.badge{display:inline-block;background:linear-gradient(90deg,var(--a),var(--c));color:#fff;font-weight:600;font-size:13px;padding:6px 14px;border-radius:99px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+h1{font-size:clamp(34px,9vw,62px);line-height:1.1;margin:14px 0 8px;font-weight:700}
+h1 .l{display:inline-block;animation:wave 1.6s ease-in-out infinite;color:var(--a)}
+@keyframes wave{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-12px) rotate(-6deg)}}
+.sub{color:var(--muted);font-size:18px;max-width:540px;margin:0 auto 20px}
+.cat{width:min(240px,62vw);cursor:pointer;animation:float 3s ease-in-out infinite;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@keyframes float{50%{transform:translateY(-10px)}}
+.cat .blink{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.cat .happy{display:none}.cat.on .open{display:none}.cat.on .happy{display:inline}
+.cat .tail{transform-origin:170px 150px;animation:tail 1s ease-in-out infinite alternate}
+@keyframes tail{to{transform:rotate(14deg)}}
+.hint{font-size:14px;color:var(--muted);margin:2px 0 16px}
+.namebox{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:6px 8px 6px 16px}
+.namebox input{border:0;background:transparent;color:var(--fg);font:inherit;outline:none;width:150px}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:600;color:#fff;background:linear-gradient(90deg,var(--a),var(--b));padding:10px 20px;border-radius:99px;box-shadow:0 5px 0 rgba(0,0,0,.12);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px) scale(1.05)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.12)}
+h2{text-align:center;font-size:28px;margin:46px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:20px;text-align:center;opacity:0;transform:translateY(30px) scale(.9);transition:opacity .6s,transform .6s cubic-bezier(.3,1.6,.5,1)}
+.card.in{opacity:1;transform:none}
+.card:hover .i{animation:jig .6s}
+@keyframes jig{25%{transform:rotate(-18deg) scale(1.3)}75%{transform:rotate(18deg) scale(1.3)}}
+.card .i{font-size:38px;display:inline-block}.card h3{margin:6px 0 4px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:15px}
+.meter{background:var(--card);border:2px solid var(--line);border-radius:30px;padding:24px;text-align:center}
+.pct{font-size:42px;font-weight:700;color:var(--a)}
+.bar{height:26px;background:var(--line);border-radius:99px;margin:14px 0;position:relative}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#ffc2dc,var(--a),var(--b));border-radius:99px;transition:width .4s cubic-bezier(.3,1.6,.5,1)}
+.heart{position:absolute;top:-8px;left:0;font-size:34px;transform:translateX(-50%);transition:left .4s cubic-bezier(.3,1.6,.5,1);animation:beat .8s infinite}
+@keyframes beat{50%{scale:1.25}}
+.comp{min-height:62px;font-size:20px;font-weight:600;margin:10px 0 16px}
+.note{background:linear-gradient(135deg,var(--a),var(--c));color:#fff;border-radius:30px;padding:30px;margin-top:40px;text-align:center}
+.note p{margin:8px auto;max-width:540px;font-size:17px}
+footer{text-align:center;color:var(--muted);padding:32px 0 40px;font-size:14px}
+.fx{position:fixed;pointer-events:none;z-index:60;font-size:22px;animation:pop 1.3s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--dx),-130px) scale(1.5);opacity:0}}
+.sp{position:fixed;pointer-events:none;z-index:60;font-size:14px;animation:sp .7s ease-out forwards}
+@keyframes sp{to{transform:translateY(20px) scale(0);opacity:0}}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="cf"></canvas>
+<div class="wrap">
+  <section class="hero">
+    <svg class="cat" id="cat" viewBox="0 0 200 180" aria-label="Cute cat, tap me">
+      <g class="tail"><path d="M168 150 Q205 140 192 105" fill="none" stroke="var(--fur)" stroke-width="14" stroke-linecap="round"/></g>
+      <path d="M45 70 L50 18 L90 48Z" fill="var(--fur)"/><path d="M155 70 L150 18 L110 48Z" fill="var(--fur)"/>
+      <path d="M54 55 L56 33 L74 47Z" fill="#ff9ec4"/><path d="M146 55 L144 33 L126 47Z" fill="#ff9ec4"/>
+      <ellipse cx="100" cy="100" rx="68" ry="58" fill="var(--fur)"/>
+      <ellipse cx="100" cy="162" rx="40" ry="16" fill="var(--fur)"/>
+      <ellipse cx="62" cy="116" rx="13" ry="8" fill="#ff8fb8" opacity=".7"/><ellipse cx="138" cy="116" rx="13" ry="8" fill="#ff8fb8" opacity=".7"/>
+      <g class="open blink"><circle cx="72" cy="98" r="13" fill="#fff"/><circle cx="128" cy="98" r="13" fill="#fff"/>
+        <g id="pupils"><circle cx="72" cy="98" r="8" fill="#3a2030"/><circle cx="128" cy="98" r="8" fill="#3a2030"/>
+        <circle cx="75" cy="94" r="3" fill="#fff"/><circle cx="131" cy="94" r="3" fill="#fff"/></g></g>
+      <g class="happy" fill="none" stroke="#3a2030" stroke-width="5" stroke-linecap="round"><path d="M60 102 Q72 86 84 102"/><path d="M116 102 Q128 86 140 102"/></g>
+      <path d="M94 114 L106 114 L100 121Z" fill="#ff6f9c"/>
+      <path d="M100 121 Q92 133 82 126 M100 121 Q108 133 118 126" fill="none" stroke="#3a2030" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 108 L16 102 M40 117 L14 120 M160 108 L184 102 M160 117 L186 120" stroke="#3a2030" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+    </svg>
+    <div class="hint">Tap the kitty! 🐾</div>
+    <span class="badge">CUSTOMER DELIGHT · TEAM APPRECIATION</span>
+    <h1>Thank you, <span id="nm"></span>!</h1>
+    <p class="sub">You keep the queues calm, the team smiling, and the customers delighted. This little site is just for you. 💕</p>
+    <div class="namebox"><input id="inp" placeholder="Type your name…" maxlength="30" aria-label="Name"><button class="btn" id="setn">Set name</button></div>
+  </section>
+
+  <h2>Why you’re the best 💛</h2>
+  <div class="grid">
+    <div class="card"><div class="i">🧭</div><h3>You guide us</h3><p>Even on the busiest days, you keep everyone on track.</p></div>
+    <div class="card"><div class="i">🛡️</div><h3>You have our back</h3><p>Tough calls and tricky escalations feel easier with you.</p></div>
+    <div class="card"><div class="i">🌱</div><h3>You help us grow</h3><p>Honest feedback, patient coaching, real belief in us.</p></div>
+    <div class="card"><div class="i">😄</div><h3>You lift our mood</h3><p>The right kind word makes a long shift feel lighter.</p></div>
+  </div>
+
+  <h2>Happiness meter 🎉</h2>
+  <div class="meter">
+    <div class="pct" id="pct">0%</div>
+    <div class="bar"><div class="fill" id="fill"></div><div class="heart" id="ht">💖</div></div>
+    <div class="comp" id="comp">Tap the button to fill the happy meter!</div>
+    <button class="btn" id="boost">Boost happiness ✨</button>
+  </div>
+
+  <div class="note">
+    <h3 style="margin:0;font-size:24px">A note from the team 💌</h3>
+    <p>Thank you for every “you’ve got this”, every late-shift save, and every time you made us feel seen.</p>
+    <p>Our numbers matter, but the way you lead us matters even more. We’re lucky to have you.</p>
+    <p><b>With gratitude, your team 🐱❤️</b></p>
+    <button class="btn" id="party" style="background:#fff;color:#ff6fa8;margin-top:10px">Celebrate! 🥳</button>
+  </div>
+  <footer>Made with 💖 for the best TL</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const comps=["You make hard days feel manageable. 🌤️","Our queues are calmer because of you. 🧘","You lead with kindness and clarity. 💛","You celebrate our wins like they’re yours. 🏆","You’re the reason this team shows up smiling. 😊","Best TL, no debate. 👑","You turn pressure into teamwork. 🤝","Customers are delighted, and so are we. 🎈"];
+let level=0,ci=0,name='Team Leader';
+function renderName(){$('nm').innerHTML=[...name].map((c,i)=>c===' '?' ':'<span class="l" style="animation-delay:'+(i*.1)+'s">'+c.replace(/[<>&]/g,'')+'</span>').join('')}
+function setName(){name=$('inp').value.trim()||'Team Leader';renderName();try{localStorage.setItem('tlname',$('inp').value.trim())}catch(e){}burst()}
+try{const s=localStorage.getItem('tlname');if(s){name=s;$('inp').value=s}}catch(e){}
+renderName();
+$('setn').onclick=setName;
+$('inp').addEventListener('keydown',e=>{if(e.key==='Enter')setName()});
+
+/* background floaties */
+const em=['💖','⭐','🌸','🐾','✨','🧁','🎈','💕'];
+for(let i=0;i<16;i++){const s=document.createElement('span');s.textContent=em[i%em.length];
+  s.style.cssText='left:'+Math.random()*100+'%;font-size:'+(16+Math.random()*22)+'px;animation-duration:'+(10+Math.random()*14)+'s;animation-delay:-'+Math.random()*20+'s';$('bg').appendChild(s)}
+
+/* cat: eyes follow, tap = happy + hearts */
+const cat=$('cat'),pu=$('pupils');
+addEventListener('pointermove',e=>{
+  const r=cat.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(5,d/40);
+  pu.style.transform='translate('+dx/d*k+'px,'+dy/d*k+'px)';
+  if(Math.random()<.25){const s=document.createElement('span');s.className='sp';s.textContent='✨';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),700)}
+});
+function hearts(x,y,n){for(let i=0;i<n;i++){const h=document.createElement('span');h.className='fx';h.textContent=['💖','💕','💗','🌸'][i%4];h.style.left=x+'px';h.style.top=y+'px';h.style.setProperty('--dx',(Math.random()-.5)*160+'px');document.body.appendChild(h);setTimeout(()=>h.remove(),1300)}}
+cat.addEventListener('click',e=>{cat.classList.add('on');hearts(e.clientX,e.clientY,7);setTimeout(()=>cat.classList.remove('on'),1400)});
+
+/* meter */
+$('boost').onclick=e=>{
+  level=Math.min(100,level+12+Math.floor(Math.random()*10));
+  $('pct').textContent=level+'%';$('fill').style.width=level+'%';$('ht').style.left=level+'%';
+  $('comp').textContent=level>=100?'100% happy! 🎉 Thank you for everything!':comps[ci++%comps.length];
+  hearts(e.clientX,e.clientY,5);
+  if(level>=100){burst();level=0;setTimeout(()=>{$('fill').style.width='0';$('ht').style.left='0';$('pct').textContent='0%'},2600)}
+};
+$('party').onclick=burst;
+
+/* cards pop in */
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*120);io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+
+/* confetti */
+const cv=$('cf'),ctx=cv.getContext('2d');let ps=[],run=false;
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function burst(){
+  const cols=['#ff6fa8','#ffa94d','#ffd43b','#a78bfa','#4dd4c6'];
+  for(let i=0;i<150;i++)ps.push({x:cv.width/2,y:cv.height/3,vx:(Math.random()-.5)*16,vy:Math.random()*-14-2,s:Math.random()*8+4,c:cols[i%5],r:Math.random()*6,l:100+Math.random()*60,h:i%6===0});
+  if(!run){run=true;tick()}
+}
+function tick(){
+  ctx.clearRect(0,0,cv.width,cv.height);ps=ps.filter(p=>p.l>0);
+  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.r+=.2;p.l--;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+    if(p.h){ctx.font='20px serif';ctx.fillText('💖',-10,0)}else{ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6)}ctx.restore()});
+  if(ps.length)requestAnimationFrame(tick);else{run=false;ctx.clearRect(0,0,cv.width,cv.height)}
+}
+setTimeout(burst,500);
+</script>
+</body>
+</html>
